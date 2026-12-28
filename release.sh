@@ -15,5 +15,5 @@ if command -v adb >/dev/null && adb get-state >/dev/null 2>&1; then
 fi
 cp ../CLAUDE.md CLAUDE.md
 git add -A && git commit -qm "v$(cat VERSION)${1:+: $1}" && git tag -f "v$(cat VERSION)" >/dev/null
-if git remote get-url origin >/dev/null 2>&1; then git push -q origin main --tags; echo "pushed: the installed app will update on next open"; else echo "NOT PUSHED: no GitHub remote"; fi
+if git remote get-url origin >/dev/null 2>&1; then git push -q origin main 2>/dev/null; echo "pushed: the installed app will update on next open"; else echo "NOT PUSHED: no GitHub remote"; fi
 echo "released v$(cat VERSION)"
