@@ -6,7 +6,7 @@ Mobile game. The user plays it on their Android phone and sends refinements. Eve
 
 1. Edit `game/src.html` (the whole game: styles, art, data, logic). Never edit `Emberpack.html` or `dist/`, they are built.
 2. Run `game/release.sh "<what changed>"`. It bumps the version, builds, smoke-tests, signs the release APK and, if a phone is connected over adb, installs and opens it there. It also commits and tags the version, so any version can be brought back with `git checkout v<N> -- src.html` and a new release. If it fails, fix it and rerun. Don't ship a failed build.
-3. Check the script printed `pushed`. The installed app reads `VERSION` and `dist/index.html` from the public GitHub repo EdoardoNegri/emberpack each time it opens, so pushing is what updates the phone. If the push failed, fix it before notifying.
+3. Check the script printed `pushed`. The installed app reads `VERSION` and `dist/index.html` from the public GitHub repo EdoardoNegri/MobileGame each time it opens, so pushing is what updates the phone. If the push failed, fix it before notifying.
 4. Update the live copy: `mcp__claude-artifacts__publish_files`
    - slug `dba2e05f-5c15-4138-bfc8-748437238f8e`
    - file `/home/claude/game/dist/index.html` as `index.html`, label `v<VERSION>`

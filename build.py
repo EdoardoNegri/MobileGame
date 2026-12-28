@@ -10,4 +10,4 @@ pathlib.Path('Emberpack.html').write_text(s);print(len(s))
 import json
 v=int(pathlib.Path('VERSION').read_text())
 b=json.dumps({'v':v,'html':s}).replace('<','\\u003c')
-pathlib.Path('app.html').write_text(pathlib.Path('loader.html').read_text().replace('/*REPO*/','EdoardoNegri/emberpack').replace('/*BUILT*/null',b))
+pathlib.Path('app.html').write_text(pathlib.Path('loader.html').read_text().replace('/*REPO*/','EdoardoNegri/MobileGame').replace('/*BUILT*/null',b))
