@@ -6,14 +6,15 @@ Mobile game. The user plays it on their Android phone and sends refinements. Eve
 
 1. Edit `game/src.html` (the whole game: styles, art, data, logic). Never edit `Emberpack.html` or `dist/`, they are built.
 2. Run `game/release.sh "<what changed>"`. It bumps the version, builds, smoke-tests, signs the release APK and, if a phone is connected over adb, installs and opens it there. It also commits and tags the version, so any version can be brought back with `git checkout v<N> -- src.html` and a new release. If it fails, fix it and rerun. Don't ship a failed build.
-3. Update the live copy: `mcp__claude-artifacts__publish_files`
+3. Check the script printed `pushed`. The installed app reads `VERSION` and `dist/index.html` from the public GitHub repo EdoardoNegri/emberpack each time it opens, so pushing is what updates the phone. If the push failed, fix it before notifying.
+4. Update the live copy: `mcp__claude-artifacts__publish_files`
    - slug `dba2e05f-5c15-4138-bfc8-748437238f8e`
    - file `/home/claude/game/dist/index.html` as `index.html`, label `v<VERSION>`
    - base_version from the last publish, or `get_artifact` if unknown
    - call `list_files` first only if this conversation hasn't published yet
    - Same slug always. A new artifact would break the user's link and lose their progress.
-4. Send a `PushNotification`: `Emberpack v<VERSION> is ready: <what changed>`.
-5. Reply with one line: the version and what changed.
+5. Send a `PushNotification`: `Emberpack v<VERSION> is ready: <what changed>`.
+6. Reply with one line: the version and what changed.
 
 ## Rules
 
@@ -23,6 +24,7 @@ Mobile game. The user plays it on their Android phone and sends refinements. Eve
 - Do speak up if something failed or didn't reach the phone. Never say it is updated when it isn't.
 - Several requests in one message are one release.
 - Keep the save key `emberpack1` and its fields readable, so progress survives updates. Convert old saves if the format changes.
+- Send a new APK only if `loader.html`, `apk.py` or the icon changed. Everything in `src.html` arrives by itself.
 - Keep `game/key.pem` and `game/cert.pem`. Android refuses an update signed with another key. Never publish or send them.
 - Look at a screenshot only for visual changes. For balance changes, run `python3 t.py sim` (about 1 in 5 wins for a new player, about 3 in 5 with full camp).
 

@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Emberpack</title>
+<style>html,body{margin:0;height:100%;background:#0a1016;color:#9db0a5;font:18px sans-serif}
+body{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px}
+i{width:14px;height:20px;background:#ff9b3d;border-radius:60% 40% 50% 50%/75% 65% 35% 35%;animation:f .7s ease-in-out infinite alternate}
+@keyframes f{to{transform:scale(1.25,1.45)}}</style></head>
+<body><i></i><div id="s"></div>
+<script>
+/* Runs inside the installed app. Starts the newest game it can get:
+   GitHub if reachable, else the last one downloaded, else the one built in. */
+(()=>{
+const REPO="/*REPO*/",BUILT=/*BUILT*/null;
+const ls={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+let cur=BUILT,started=0;const bad=+ls.get("ep_bad")||0;
+try{const c=JSON.parse(ls.get("ep_code")||"null");if(c&&c.v>cur.v&&c.v!==bad)cur=c}catch(e){}
+const get=async(u,h)=>{const r=await fetch(u,{cache:"no-store",headers:h||{}});if(!r.ok)throw r.status;return r.text()};
+async function newest(){
+  /* the exact commit avoids GitHub's 5 minute cache on branch files */
+  let ref="main";try{const s=(await get(`https://api.github.com/repos/${REPO}/commits/main`,{Accept:"application/vnd.github.sha"})).trim();if(/^[0-9a-f]{40}$/.test(s))ref=s}catch(e){}
+  const at=`https://raw.githubusercontent.com/${REPO}/${ref}/`,v=parseInt(await get(at+"VERSION"),10);
+  if(!(v>cur.v)||v===bad)return null;
+  if(!started)document.getElementById("s").textContent="Updating to v"+v;
+  busy=1;const html=await get(at+"dist/index.html");
+  if(!html.trimEnd().endsWith("</html>"))throw "cut off";
+  const n={v,html};ls.set("ep_code",JSON.stringify(n));return n;
+}
+let busy=0;
+function start(g){if(started)return;started=1;
+  /* a downloaded version that breaks while starting is skipped next time */
+  const guard=g===BUILT?"":`<script>(()=>{const t=Date.now();addEventListener("error",e=>{if(e.error&&Date.now()-t<2500){try{localStorage.setItem("ep_bad","${g.v}")}catch(_){}location.reload()}})})()<\/script>`;
+  document.open();document.write(g.html.replace(/<meta charset="utf-8">/i,m=>m+guard));document.close()}
+newest().then(n=>start(n||cur),()=>start(cur));
+setTimeout(()=>{if(!busy)start(cur)},4000);setTimeout(()=>start(cur),15000);
+})();
+</script></body></html>

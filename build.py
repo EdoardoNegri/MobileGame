@@ -6,3 +6,8 @@ def f(pkg,file,name,w):
 css='\n'.join([f('grenze-gotisch','grenze-gotisch-latin-700-normal.woff2','Grenze Gotisch',700),f('alegreya-sans','alegreya-sans-latin-500-normal.woff2','Alegreya Sans',500),f('alegreya-sans','alegreya-sans-latin-700-normal.woff2','Alegreya Sans',700)])
 s=pathlib.Path('src.html').read_text().replace('/*FONTS*/',css).replace('/*VER*/',pathlib.Path('VERSION').read_text().strip())
 pathlib.Path('Emberpack.html').write_text(s);print(len(s))
+
+import json
+v=int(pathlib.Path('VERSION').read_text())
+b=json.dumps({'v':v,'html':s}).replace('<','\\u003c')
+pathlib.Path('app.html').write_text(pathlib.Path('loader.html').read_text().replace('/*REPO*/','EdoardoNegri/emberpack').replace('/*BUILT*/null',b))

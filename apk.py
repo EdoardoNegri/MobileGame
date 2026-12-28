@@ -47,6 +47,7 @@ def axml(root):
 R_ICON,R_BG,R_FG=0x7f010000,0x7f020000,0x7f020001
 man=('manifest',{'versionCode':('i',int(open('VERSION').read())),'versionName':('s',open('VERSION').read().strip()),'package':('s',PKG)},[
  ('uses-sdk',{'minSdkVersion':('i',24),'targetSdkVersion':('i',34)},[]),
+ ('uses-permission',{'name':('s','android.permission.INTERNET')},[]),
  ('uses-permission',{'name':('s','android.permission.VIBRATE')},[]),
  ('application',{'label':('s','Emberpack'),'icon':('r',R_ICON),'theme':('r',0x0103000a),'hasCode':('b',1),'allowBackup':('b',1),'isGame':('b',1)},[
   ('activity',{'name':('s',PKG+'.Main'),'exported':('b',1),'screenOrientation':('i',1),'configChanges':('x',0x40003ff7)},[
@@ -118,7 +119,7 @@ def dex():
     sg=hashlib.sha1(rest).digest();return b'dex\n035\0'+P('<I',zlib.adler32(sg+rest))+sg+rest
 # ---- zip
 rd=lambda f:open(f,'rb').read()
-ent=[('AndroidManifest.xml',axml(man),1),('classes.dex',dex(),0),('resources.arsc',arsc(),0),('res/ic_full.png',rd('ic_full.png'),0),('res/ic_bg.png',rd('ic_bg.png'),0),('res/ic_fg.png',rd('ic_fg.png'),0),('res/ic.xml',axml(adaptive),1),('assets/index.html',rd('Emberpack.html'),1)]
+ent=[('AndroidManifest.xml',axml(man),1),('classes.dex',dex(),0),('resources.arsc',arsc(),0),('res/ic_full.png',rd('ic_full.png'),0),('res/ic_bg.png',rd('ic_bg.png'),0),('res/ic_fg.png',rd('ic_fg.png'),0),('res/ic.xml',axml(adaptive),1),('assets/index.html',rd('app.html'),1)]
 bio=io.BytesIO()
 with zipfile.ZipFile(bio,'w') as z:
     for n,d,c in ent:

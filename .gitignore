@@ -6,3 +6,4 @@ from_apk.html
 icon_src.html
 *.apk
 __pycache__/
+app.html
