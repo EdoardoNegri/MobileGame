@@ -1,0 +1,8 @@
+key.pem
+cert.pem
+*.png
+!ic_*.png
+from_apk.html
+icon_src.html
+*.apk
+__pycache__/

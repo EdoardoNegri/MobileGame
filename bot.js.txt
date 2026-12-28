@@ -1,0 +1,16 @@
+(skill)=>{ // headless run; returns summary
+ sfx=()=>{};
+ begin();const log=[];let nextT=0,think=0;
+ while(state!=="end"&&G.t<460){
+  if(state==="level"){performance.now=()=>1e9;cardAt=0;const b=[...document.querySelectorAll("#cards .card")];b[Math.floor(Math.random()*b.length)].onclick();continue}
+  think-=1/60;if(think<=0){think=skill.react;let bx=0,by=0,bs=-1e9;const p=G.p;
+   for(let i=0;i<=12;i++){const a=i/12*TAU,vx=i==12?0:Math.cos(a),vy=i==12?0:Math.sin(a);let s=0;
+     for(const h of [.25,.6]){const X=p.x+vx*128*h,Y=p.y+vy*128*h;
+      for(const e of G.en){const d=Math.hypot(e.x-X,e.y-Y)-e.r-9;if(d<skill.care)s-=(skill.care-d)/skill.care*3}
+      for(const b of G.ep){const d=Math.hypot(b.x+b.vx*h-X,b.y+b.vy*h-Y);if(d<30)s-=3}}
+     let g=null,gd=1e9;for(const q of G.gm){const d=Math.hypot(q.x-p.x,q.y-p.y);if(d<gd){gd=d;g=q}}
+     if(g&&gd<320)s+=((g.x-p.x)*vx+(g.y-p.y)*vy)/(gd||1)*1.0;
+     s+=Math.random()*skill.noise;if(s>bs){bs=s;bx=vx;by=vy}}
+   joy.on=1;joy.vx=bx;joy.vy=by}
+  step(1/60);if(G.t>nextT){log.push([Math.round(G.t),G.lv,Math.round(G.p.hp),G.en.length].join("/"));nextT+=60}}
+ return {t:Math.round(G.t),lv:G.lv,kills:G.kills,won:G.won,boss:G.boss?Math.round(G.boss.hp):null,emb:G.earned,up:JSON.stringify(G.up),log:log.join("  ")}}
